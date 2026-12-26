@@ -1,0 +1,349 @@
+@import "tailwindcss";
+
+:root {
+  /* Universal Invariants — Spacing Scale */
+  --space-025: 2px;
+  --space-050: 4px;
+  --space-075: 6px;
+  --space-100: 8px;
+  --space-125: 10px;
+  --space-150: 12px;
+  --space-200: 16px;
+  --space-250: 20px;
+  --space-300: 24px;
+  --space-400: 32px;
+  --space-600: 48px;
+  --space-800: 64px;
+  --space-1000: 96px;
+
+  /* Concentric Corner Geometry (Apple HIG) */
+  --radius-outer: 24px;
+  --radius-inset: 12px;
+  --radius-inner: calc(var(--radius-outer) - var(--radius-inset));
+  --radius-pill-outer: 16px;
+  --radius-pill-inset: 4px;
+  --radius-pill-inner: calc(var(--radius-pill-outer) - var(--radius-pill-inset));
+
+  /* Archetype 2: Obsidian Stage Palette */
+  --bg-obsidian: #050508;
+  --bg-elevated: #090b11;
+  --surface-bento: #0d0f15;
+  --surface-bento-hover: #12151f;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-top-catch: rgba(255, 255, 255, 0.16);
+  --text-primary: #fafafa;
+  --text-secondary: #b4b4be;
+  --text-muted: #8a8a98;
+  --accent-cyan: #7dd3fc;
+  --accent-violet: #c084fc;
+  --accent-beam: #6366f1;
+  --accent-glow: rgba(99, 102, 241, 0.22);
+
+  /* Ergonomics & Physics */
+  --hit-target-min: 44px;
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family:
+      "Inter",
+      "HarmonyOS Sans SC",
+      "Noto Sans SC",
+      "PingFang SC",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Editorial Display Scale Helpers (SpaceX Cinema × Apple Pro)
+   ========================================================= */
+.display-hero {
+  font-size: clamp(2.85rem, 7.6vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.display-section {
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.display-metric {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-kicker {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apple Titanium Display Typography */
+.text-titanium {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 55%, #9ca3af 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-titanium-accent {
+  background: linear-gradient(115deg, #ffffff 0%, #bae6fd 52%, #d8b4fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================
+   Cinema Surfaces, HUD Glass, Film Grain & Crosshairs
+   ========================================================= */
+
+/* Obsidian Stage Surface with Specular Top Edge Light Catch */
+.obsidian-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(18, 21, 31, 0.72) 0%, rgba(13, 15, 21, 0.96) 100%);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-outer);
+  box-shadow: inset 0 1px 0 0 var(--border-top-catch);
+  transition:
+    border-color 240ms var(--ease-apple),
+    background-color 240ms var(--ease-apple),
+    transform 240ms var(--ease-apple);
+}
+
+.obsidian-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.obsidian-inset {
+  border-radius: var(--radius-inner);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(5, 5, 8, 0.75);
+}
+
+/* Transparent-Glass Telemetry HUD Readout Panel */
+.hud-glass {
+  background: linear-gradient(180deg, rgba(12, 14, 22, 0.64) 0%, rgba(5, 5, 8, 0.76) 100%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 24px 64px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* Ultra-subtle GPU Film Grain Overlay */
+.cinema-grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+}
+
+/* Editorial Aerospace Crosshair Frame Corners */
+.cinema-crosshair {
+  position: relative;
+}
+
+.cinema-crosshair::before,
+.cinema-crosshair::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  z-index: 20;
+  --tick-len: 14px;
+  --tick-color: rgba(255, 255, 255, 0.42);
+}
+
+.cinema-crosshair::before {
+  background:
+    linear-gradient(to right, var(--tick-color), var(--tick-color)) top left / var(--tick-len) 1px no-repeat,
+    linear-gradient(to bottom, var(--tick-color), var(--tick-color)) top left / 1px var(--tick-len) no-repeat,
+    linear-gradient(to left, var(--tick-color), var(--tick-color)) top right / var(--tick-len) 1px no-repeat,
+    linear-gradient(to bottom, var(--tick-color), var(--tick-color)) top right / 1px var(--tick-len) no-repeat;
+}
+
+.cinema-crosshair::after {
+  background:
+    linear-gradient(to right, var(--tick-color), var(--tick-color)) bottom left / var(--tick-len) 1px no-repeat,
+    linear-gradient(to top, var(--tick-color), var(--tick-color)) bottom left / 1px var(--tick-len) no-repeat,
+    linear-gradient(to left, var(--tick-color), var(--tick-color)) bottom right / var(--tick-len) 1px no-repeat,
+    linear-gradient(to top, var(--tick-color), var(--tick-color)) bottom right / 1px var(--tick-len) no-repeat;
+}
+
+/* =========================================================
+   GPU-Only Keyframes (transform / opacity exclusively)
+   ========================================================= */
+
+/* Sleek Ken Burns Slow Cinema Drift */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.065) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0.8%, -0.4%, 0);
+  }
+}
+
+.ken-burns-slow {
+  will-change: transform;
+  animation: ken-burns 26s ease-in-out infinite alternate;
+}
+
+/* Moving Border — Reserved strictly for primary Hero CTA */
+@keyframes border-beam-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.moving-border-beam {
+  animation: border-beam-rotate 4.5s linear infinite;
+}
+
+/* Subtle Re-entry Plasma Shimmer */
+@keyframes plasma-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.035) translate3d(4px, -3px, 0);
+  }
+}
+
+.plasma-shimmer {
+  animation: plasma-pulse 6.5s ease-in-out infinite;
+}
+
+/* Blueprint Scanner Beam */
+@keyframes scan-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(420%);
+    opacity: 0;
+  }
+}
+
+.blueprint-scan {
+  animation: scan-sweep 7.5s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+}
+
+/* Custom Range Input for Mission Scrubber */
+input[type="range"].telemetry-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].telemetry-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"].telemetry-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #7dd3fc;
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.75);
+  transition: transform 160ms var(--ease-apple);
+}
+
+input[type="range"].telemetry-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+/* Minimal Obsidian Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Accessibility: Reduced Motion Mandate */
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns-slow,
+  .moving-border-beam,
+  .plasma-shimmer,
+  .blueprint-scan {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
